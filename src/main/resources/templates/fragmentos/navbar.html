@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav class="navbar" th:fragment="navbar(ativo)">
+    <a th:href="@{/}" class="marca">Bicho Amigo</a>
+    <div class="links">
+        <a th:href="@{/tutores}" th:classappend="${ativo == 'tutores'} ? 'ativo'">Tutores</a>
+        <a th:href="@{/animais}" th:classappend="${ativo == 'animais'} ? 'ativo'">Animais</a>
+        <a th:href="@{/veterinarios}" th:classappend="${ativo == 'veterinarios'} ? 'ativo'">Veterinários</a>
+        <a th:href="@{/consultas}" th:classappend="${ativo == 'consultas'} ? 'ativo'">Consultas</a>
+        <a th:href="@{/relatorios}" th:classappend="${ativo == 'relatorios'} ? 'ativo'">Relatórios</a>
+    </div>
+</nav>
+</body>
+</html>

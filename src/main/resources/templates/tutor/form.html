@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Tutor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:replace="~{fragmentos/navbar :: navbar('tutores')}"></nav>
+
+<main class="conteudo">
+<h2 th:text="${tutor.id} != null ? 'Editar Tutor' : 'Novo Tutor'"></h2>
+
+<form th:action="@{/tutores}" th:object="${tutor}" method="post">
+    <input type="hidden" th:field="*{id}">
+
+    <label>Nome:</label>
+    <input type="text" th:field="*{nome}" required><br><br>
+
+    <label>CPF:</label>
+    <input type="text" th:field="*{cpf}" placeholder="000.000.000-00" maxlength="14" required><br><br>
+
+    <label>Telefone:</label>
+    <input type="text" th:field="*{telefone}" placeholder="(51) 99999-9999" required><br><br>
+
+    <label>E-mail:</label>
+    <input type="email" th:field="*{email}"><br><br>
+
+    <label>Endereço:</label>
+    <input type="text" th:field="*{endereco}"><br><br>
+
+    <button type="submit" class="btn">Salvar</button>
+</form>
+
+<br>
+<a th:href="@{/tutores}" class="voltar">Voltar</a>
+</main>
+</body>
+</html>

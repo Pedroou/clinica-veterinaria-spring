@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Veterinários</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:replace="~{fragmentos/navbar :: navbar('veterinarios')}"></nav>
+
+<main class="conteudo">
+<h2>Lista de Veterinários</h2>
+
+<form th:action="@{/veterinarios}" method="get" class="pesquisa">
+    <input type="text" name="nome" th:value="${nome}" placeholder="Pesquisar pelo nome">
+    <button type="submit" class="btn">Pesquisar</button>
+    <a th:href="@{/veterinarios}" class="action">Limpar</a>
+</form>
+
+<p class="erro" th:if="${erro}" th:text="${erro}"></p>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>CRMV</th>
+        <th>Especialidade</th>
+        <th>Telefone</th>
+        <th>Ações</th>
+    </tr>
+    <tr th:if="${#lists.isEmpty(veterinarios)}">
+        <td colspan="6">Nenhum veterinário encontrado.</td>
+    </tr>
+    <tr th:each="veterinario : ${veterinarios}">
+        <td th:text="${veterinario.id}"></td>
+        <td th:text="${veterinario.nome}"></td>
+        <td th:text="${veterinario.crmv}"></td>
+        <td th:text="${veterinario.especialidade}"></td>
+        <td th:text="${veterinario.telefone}"></td>
+        <td>
+            <a th:href="@{/veterinarios/editar/{id}(id=${veterinario.id})}">Editar</a>
+            |
+            <a th:href="@{/veterinarios/excluir/{id}(id=${veterinario.id})}"
+               onclick="return confirm('Deseja excluir este veterinário?')">Excluir</a>
+        </td>
+    </tr>
+</table>
+<br/>
+<a th:href="@{/veterinarios/novo}" class="btn">Novo Veterinário</a>
+<a th:href="@{/}" class="voltar">Voltar ao início</a>
+</main>
+</body>
+</html>

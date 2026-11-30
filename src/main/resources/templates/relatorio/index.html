@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Relatórios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:replace="~{fragmentos/navbar :: navbar('relatorios')}"></nav>
+
+<main class="conteudo">
+<h2>Relatórios</h2>
+
+<form th:action="@{/relatorios/animais}" method="get" target="_blank">
+    <h3>Animais e Tutores</h3>
+    <p>Lista de todos os animais cadastrados, com o tutor e o telefone de contato.</p>
+
+    <button type="submit" class="btn">Gerar PDF</button>
+</form>
+
+<br>
+
+<form th:action="@{/relatorios/consultas}" method="get" target="_blank">
+    <h3>Consultas por Período</h3>
+
+    <label>Data inicial:</label>
+    <input type="date" name="data_inicial" required><br><br>
+
+    <label>Data final:</label>
+    <input type="date" name="data_final" required><br><br>
+
+    <label>Situação:</label>
+    <select name="situacao">
+        <option value="">Todas</option>
+        <option value="Agendada">Agendada</option>
+        <option value="Realizada">Realizada</option>
+        <option value="Cancelada">Cancelada</option>
+    </select><br><br>
+
+    <button type="submit" class="btn">Gerar PDF</button>
+</form>
+
+<br>
+<a th:href="@{/}" class="voltar">Voltar ao início</a>
+</main>
+</body>
+</html>

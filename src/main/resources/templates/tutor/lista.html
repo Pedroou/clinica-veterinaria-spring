@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tutores</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:replace="~{fragmentos/navbar :: navbar('tutores')}"></nav>
+
+<main class="conteudo">
+<h2>Lista de Tutores</h2>
+
+<form th:action="@{/tutores}" method="get" class="pesquisa">
+    <input type="text" name="nome" th:value="${nome}" placeholder="Pesquisar pelo nome">
+    <button type="submit" class="btn">Pesquisar</button>
+    <a th:href="@{/tutores}" class="action">Limpar</a>
+</form>
+
+<p class="erro" th:if="${erro}" th:text="${erro}"></p>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>CPF</th>
+        <th>Telefone</th>
+        <th>E-mail</th>
+        <th>Endereço</th>
+        <th>Ações</th>
+    </tr>
+    <tr th:if="${#lists.isEmpty(tutores)}">
+        <td colspan="7">Nenhum tutor encontrado.</td>
+    </tr>
+    <tr th:each="tutor : ${tutores}">
+        <td th:text="${tutor.id}"></td>
+        <td th:text="${tutor.nome}"></td>
+        <td th:text="${tutor.cpf}"></td>
+        <td th:text="${tutor.telefone}"></td>
+        <td th:text="${tutor.email}"></td>
+        <td th:text="${tutor.endereco}"></td>
+        <td>
+            <a th:href="@{/tutores/editar/{id}(id=${tutor.id})}">Editar</a>
+            |
+            <a th:href="@{/tutores/excluir/{id}(id=${tutor.id})}"
+               onclick="return confirm('Deseja excluir este tutor?')">Excluir</a>
+        </td>
+    </tr>
+</table>
+<br/>
+<a th:href="@{/tutores/novo}" class="btn">Novo Tutor</a>
+<a th:href="@{/}" class="voltar">Voltar ao início</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Clínica Veterinária Bicho Amigo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="inicio">
+<header class="topo">
+    <h1>Clínica Veterinária Bicho Amigo</h1>
+    <p>Cadastro de tutores, animais, veterinários e consultas</p>
+</header>
+
+<main class="conteudo">
+    <div class="cards">
+        <a th:href="@{/tutores}" class="card">
+            <h3>Tutores</h3>
+            <span class="numero" th:text="${totalTutores}"></span>
+            <p>Donos dos animais, com CPF, telefone e endereço.</p>
+        </a>
+        <a th:href="@{/animais}" class="card">
+            <h3>Animais</h3>
+            <span class="numero" th:text="${totalAnimais}"></span>
+            <p>Animais atendidos pela clínica e o tutor de cada um.</p>
+        </a>
+        <a th:href="@{/veterinarios}" class="card">
+            <h3>Veterinários</h3>
+            <span class="numero" th:text="${totalVeterinarios}"></span>
+            <p>Veterinários da clínica, com CRMV e especialidade.</p>
+        </a>
+        <a th:href="@{/consultas}" class="card">
+            <h3>Consultas</h3>
+            <span class="numero" th:text="${totalConsultas}"></span>
+            <p>Agendamento das consultas, diagnóstico e situação.</p>
+        </a>
+        <a th:href="@{/relatorios}" class="card">
+            <h3>Relatórios</h3>
+            <span class="numero">PDF</span>
+            <p>Animais e tutores e consultas por período.</p>
+        </a>
+    </div>
+</main>
+</body>
+</html>

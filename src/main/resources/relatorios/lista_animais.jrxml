@@ -1,0 +1,95 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="lista_animais" language="java" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="f5a20cc4-0117-45a9-955d-bd566e237ad4">
+	<style name="Title" fontSize="20.0" bold="true"/>
+	<style name="SubTitle" forecolor="#666666" fontSize="16.0"/>
+	<style name="Column header" forecolor="#666666" fontSize="11.0" bold="true"/>
+	<style name="Detail" fontSize="10.0"/>
+	<field name="nome" class="java.lang.String"/>
+	<field name="especie" class="java.lang.String"/>
+	<field name="raca" class="java.lang.String"/>
+	<field name="sexo" class="java.lang.String"/>
+	<field name="tutor.nome" class="java.lang.String"/>
+	<field name="tutor.telefone" class="java.lang.String"/>
+	<background splitType="Stretch"/>
+	<title height="80" splitType="Stretch">
+		<element kind="staticText" uuid="d7a841c1-088d-4a02-8c8a-dea33595d818" x="0" y="13" width="330" height="33" vTextAlign="Middle" style="Title">
+			<text><![CDATA[Clínica Veterinária Bicho Amigo]]></text>
+		</element>
+		<element kind="staticText" uuid="544fe60d-e015-4f70-a46a-d3593dc4068d" x="0" y="46" width="250" height="22" style="SubTitle">
+			<text><![CDATA[Animais e Tutores]]></text>
+		</element>
+		<element kind="image" uuid="be428147-63a1-4482-83fe-dd5ffa2de5d6" x="335" y="5" width="220" height="70">
+			<expression><![CDATA["imagens/ifrs-osorio.png"]]></expression>
+		</element>
+	</title>
+	<pageHeader splitType="Stretch"/>
+	<columnHeader height="36" splitType="Stretch">
+		<element kind="line" uuid="139861ca-64fe-4067-973f-6d65434fd72d" positionType="FixRelativeToBottom" x="0" y="35" width="555" height="1">
+			<pen lineWidth="0.5" lineColor="#999999"/>
+		</element>
+		<element kind="staticText" uuid="1583d0cb-ac7e-4204-8653-118b27800441" x="0" y="19" width="95" height="15" style="Column header">
+			<text><![CDATA[Nome]]></text>
+		</element>
+		<element kind="staticText" uuid="fd65a003-eded-459b-a15f-c5b17bd32a5e" x="95" y="19" width="60" height="15" style="Column header">
+			<text><![CDATA[Espécie]]></text>
+		</element>
+		<element kind="staticText" uuid="b7c4b7cb-603c-4473-a3a0-793b507c0467" x="155" y="19" width="100" height="15" style="Column header">
+			<text><![CDATA[Raça]]></text>
+		</element>
+		<element kind="staticText" uuid="8b9f21da-3647-4083-baf7-70ea9ddc9cfb" x="255" y="19" width="55" height="15" style="Column header">
+			<text><![CDATA[Sexo]]></text>
+		</element>
+		<element kind="staticText" uuid="c919ab1b-611c-494a-998d-cf0b105c262d" x="310" y="19" width="140" height="15" style="Column header">
+			<text><![CDATA[Tutor]]></text>
+		</element>
+		<element kind="staticText" uuid="68005a9d-6b59-4d6a-9fe7-29bd2a3b21cb" x="450" y="19" width="105" height="15" style="Column header">
+			<text><![CDATA[Telefone]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="16" splitType="Stretch">
+			<element kind="line" uuid="2d9bb8f1-ebcf-4740-a668-b9bf56541619" positionType="FixRelativeToBottom" x="0" y="15" width="555" height="1">
+				<pen lineWidth="0.5" lineColor="#999999"/>
+			</element>
+			<element kind="textField" uuid="689d4c51-983c-467d-947b-22bc7eef6150" x="0" y="0" width="95" height="15" textAdjust="StretchHeight" blankWhenNull="true" style="Detail">
+				<expression><![CDATA[$F{nome}]]></expression>
+			</element>
+			<element kind="textField" uuid="7d64ac01-2b77-4086-846f-8734016a0269" x="95" y="0" width="60" height="15" textAdjust="StretchHeight" blankWhenNull="true" style="Detail">
+				<expression><![CDATA[$F{especie}]]></expression>
+			</element>
+			<element kind="textField" uuid="c854cd50-3474-4882-855c-b9b54df56765" x="155" y="0" width="100" height="15" textAdjust="StretchHeight" blankWhenNull="true" style="Detail">
+				<expression><![CDATA[$F{raca}]]></expression>
+			</element>
+			<element kind="textField" uuid="ff077915-a07f-42f2-aa89-42c96d03d85e" x="255" y="0" width="55" height="15" textAdjust="StretchHeight" blankWhenNull="true" style="Detail">
+				<expression><![CDATA[$F{sexo}]]></expression>
+			</element>
+			<element kind="textField" uuid="01f3aa2b-232d-4092-8918-c69457875c5f" x="310" y="0" width="140" height="15" textAdjust="StretchHeight" blankWhenNull="true" style="Detail">
+				<expression><![CDATA[$F{tutor.nome}]]></expression>
+			</element>
+			<element kind="textField" uuid="cac78501-db3b-4b32-8564-76406e14b677" x="450" y="0" width="105" height="15" textAdjust="StretchHeight" blankWhenNull="true" style="Detail">
+				<expression><![CDATA[$F{tutor.telefone}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch">
+		<element kind="line" uuid="86c7d941-53c2-4165-89dd-85ad345dbfb7" positionType="FixRelativeToBottom" x="0" y="3" width="555" height="1">
+			<pen lineWidth="0.5" lineColor="#999999"/>
+		</element>
+	</columnFooter>
+	<pageFooter height="20" splitType="Stretch">
+		<element kind="textField" uuid="3b99bf8b-873b-41d8-9bee-8684ceff5733" x="413" y="0" width="100" height="20" fontSize="10.0" bold="false" hTextAlign="Right" style="Column header">
+			<expression><![CDATA["Página "+$V{PAGE_NUMBER}+" de"]]></expression>
+		</element>
+		<element kind="textField" uuid="219474f9-a68d-4a20-b8b9-17c91781b044" x="513" y="0" width="40" height="20" fontSize="10.0" evaluationTime="Report" bold="false" style="Column header">
+			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<element kind="textField" uuid="de74a624-1059-45a8-a7dd-878087b590ea" x="0" y="0" width="197" height="20" fontSize="10.0" pattern="dd/MM/yyyy HH:mm" bold="false" style="Column header">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="30" splitType="Stretch">
+		<element kind="textField" uuid="bdf9aece-1a9c-47f7-93e4-cf933fce2c44" x="0" y="5" width="300" height="20" style="Column header">
+			<expression><![CDATA["Total de animais: " + $V{REPORT_COUNT}]]></expression>
+		</element>
+	</summary>
+</jasperReport>

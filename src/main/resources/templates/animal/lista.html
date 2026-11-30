@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Animais</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:replace="~{fragmentos/navbar :: navbar('animais')}"></nav>
+
+<main class="conteudo">
+<h2>Lista de Animais</h2>
+
+<form th:action="@{/animais}" method="get" class="pesquisa">
+    <input type="text" name="nome" th:value="${nome}" placeholder="Pesquisar pelo nome">
+    <button type="submit" class="btn">Pesquisar</button>
+    <a th:href="@{/animais}" class="action">Limpar</a>
+</form>
+
+<p class="erro" th:if="${erro}" th:text="${erro}"></p>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Espécie</th>
+        <th>Raça</th>
+        <th>Sexo</th>
+        <th>Nascimento</th>
+        <th>Peso (kg)</th>
+        <th>Tutor</th>
+        <th>Ações</th>
+    </tr>
+    <tr th:if="${#lists.isEmpty(animais)}">
+        <td colspan="9">Nenhum animal encontrado.</td>
+    </tr>
+    <tr th:each="animal : ${animais}">
+        <td th:text="${animal.id}"></td>
+        <td th:text="${animal.nome}"></td>
+        <td th:text="${animal.especie}"></td>
+        <td th:text="${animal.raca}"></td>
+        <td th:text="${animal.sexo}"></td>
+        <td th:text="${#temporals.format(animal.dataNascimento, 'dd/MM/yyyy')}"></td>
+        <td th:text="${#numbers.formatDecimal(animal.peso, 1, 'POINT', 2, 'COMMA')}"></td>
+        <td th:text="${animal.tutor.nome}"></td>
+        <td>
+            <a th:href="@{/animais/editar/{id}(id=${animal.id})}">Editar</a>
+            |
+            <a th:href="@{/animais/excluir/{id}(id=${animal.id})}"
+               onclick="return confirm('Deseja excluir este animal?')">Excluir</a>
+        </td>
+    </tr>
+</table>
+<br/>
+<a th:href="@{/animais/novo}" class="btn">Novo Animal</a>
+<a th:href="@{/}" class="voltar">Voltar ao início</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Consultas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:replace="~{fragmentos/navbar :: navbar('consultas')}"></nav>
+
+<main class="conteudo">
+<h2>Lista de Consultas</h2>
+
+<form th:action="@{/consultas}" method="get" class="pesquisa">
+    <select name="situacao">
+        <option value="">Todas as situações</option>
+        <option value="Agendada" th:selected="${situacao == 'Agendada'}">Agendada</option>
+        <option value="Realizada" th:selected="${situacao == 'Realizada'}">Realizada</option>
+        <option value="Cancelada" th:selected="${situacao == 'Cancelada'}">Cancelada</option>
+    </select>
+    <button type="submit" class="btn">Filtrar</button>
+    <a th:href="@{/consultas}" class="action">Limpar</a>
+</form>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Data</th>
+        <th>Hora</th>
+        <th>Animal</th>
+        <th>Tutor</th>
+        <th>Veterinário</th>
+        <th>Motivo</th>
+        <th>Situação</th>
+        <th>Valor</th>
+        <th>Ações</th>
+    </tr>
+    <tr th:if="${#lists.isEmpty(consultas)}">
+        <td colspan="10">Nenhuma consulta encontrada.</td>
+    </tr>
+    <tr th:each="consulta : ${consultas}">
+        <td th:text="${consulta.id}"></td>
+        <td th:text="${#temporals.format(consulta.data, 'dd/MM/yyyy')}"></td>
+        <td th:text="${#temporals.format(consulta.hora, 'HH:mm')}"></td>
+        <td th:text="${consulta.animal.nome}"></td>
+        <td th:text="${consulta.animal.tutor.nome}"></td>
+        <td th:text="${consulta.veterinario.nome}"></td>
+        <td th:text="${consulta.motivo}"></td>
+        <td th:text="${consulta.situacao}"></td>
+        <td th:text="'R$ ' + ${#numbers.formatDecimal(consulta.valor, 1, 'POINT', 2, 'COMMA')}"></td>
+        <td>
+            <a th:href="@{/consultas/editar/{id}(id=${consulta.id})}">Editar</a>
+            |
+            <a th:href="@{/consultas/excluir/{id}(id=${consulta.id})}"
+               onclick="return confirm('Deseja excluir esta consulta?')">Excluir</a>
+        </td>
+    </tr>
+</table>
+<br/>
+<a th:href="@{/consultas/novo}" class="btn">Nova Consulta</a>
+<a th:href="@{/}" class="voltar">Voltar ao início</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="lista_consultas_param" language="java" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="9b6c3370-b974-483f-9ccc-aca652f186d0">
+	<style name="Title" fontSize="20.0" bold="true"/>
+	<style name="SubTitle" forecolor="#666666" fontSize="16.0"/>
+	<style name="Column header" forecolor="#666666" fontSize="11.0" bold="true"/>
+	<style name="Detail" fontSize="10.0"/>
+	<parameter name="data_inicial" class="java.time.LocalDate"/>
+	<parameter name="data_final" class="java.time.LocalDate"/>
+	<parameter name="situacao" class="java.lang.String"/>
+	<field name="data" class="java.time.LocalDate"/>
+	<field name="hora" class="java.time.LocalTime"/>
+	<field name="animal.nome" class="java.lang.String"/>
+	<field name="animal.tutor.nome" class="java.lang.String"/>
+	<field name="veterinario.nome" class="java.lang.String"/>
+	<field name="situacao" class="java.lang.String"/>
+	<field name="valor" class="java.lang.Double"/>
+	<variable name="valor_total" calculation="Sum" class="java.lang.Double">
+		<expression><![CDATA[$F{valor}]]></expression>
+	</variable>
+	<background splitType="Stretch"/>
+	<title height="95" splitType="Stretch">
+		<element kind="staticText" uuid="7d9c3172-eef3-4d44-bf7c-3e907e7b7a72" x="0" y="13" width="330" height="33" vTextAlign="Middle" style="Title">
+			<text><![CDATA[Clínica Veterinária Bicho Amigo]]></text>
+		</element>
+		<element kind="staticText" uuid="a0027bf2-3c0c-4baa-9801-e955444b874f" x="0" y="46" width="250" height="22" style="SubTitle">
+			<text><![CDATA[Consultas por Período]]></text>
+		</element>
+		<element kind="image" uuid="23848c7e-c3c0-43e3-9920-4f640e6b99f8" x="335" y="5" width="220" height="70">
+			<expression><![CDATA["imagens/ifrs-osorio.png"]]></expression>
+		</element>
+		<element kind="staticText" uuid="a472aa89-1c5b-4dda-9e8e-00447974061b" x="0" y="75" width="55" height="18" forecolor="#3042AB">
+			<text><![CDATA[Período:]]></text>
+		</element>
+		<element kind="textField" uuid="d2873414-bf97-4c75-b169-5459dc4ec9a9" x="55" y="75" width="200" height="18">
+			<expression><![CDATA[$P{data_inicial}.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")) + " a " + $P{data_final}.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"))]]></expression>
+		</element>
+		<element kind="staticText" uuid="c243b048-1556-4e6f-b5ba-d7bc98c48aba" x="335" y="75" width="60" height="18" forecolor="#3042AB">
+			<text><![CDATA[Situação:]]></text>
+		</element>
+		<element kind="textField" uuid="43508848-cf4b-4ad0-b221-250aa61eac61" x="395" y="75" width="160" height="18">
+			<expression><![CDATA[$P{situacao}]]></expression>
+		</element>
+	</title>
+	<pageHeader splitType="Stretch"/>
+	<columnHeader height="36" splitType="Stretch">
+		<element kind="line" uuid="1b8e6794-382e-4da2-a246-6bb4de1601b3" positionType="FixRelativeToBottom" x="0" y="35" width="555" height="1">
+			<pen lineWidth="0.5" lineColor="#999999"/>
+		</element>
+		<element kind="staticText" uuid="15b00cef-3104-42ec-83dd-cd92191b7c0b" x="0" y="19" width="58" height="15" style="Column header">
+			<text><![CDATA[Data]]></text>
+		</element>
+		<element kind="staticText" uuid="e487268e-3fd7-43ea-a3cf-76d02f9a1605" x="58" y="19" width="35" height="15" style="Column header">
+			<text><![CDATA[Hora]]></text>
+		</element>
+		<element kind="staticText" uuid="bf69dee3-591c-44dc-a9c7-02fbc480344f" x="93" y="19" width="62" height="15" style="Column header">
+			<text><![CDATA[Animal]]></text>
+		</element>
+		<element kind="staticText" uuid="b5ee3cea-092e-4599-82b7-e4585f85cde2" x="155" y="19" width="135" height="15" style="Column header">
+			<text><![CDATA[Tutor]]></text>
+		</element>
+		<element kind="staticText" uuid="5d91432c-f870-46f6-bd27-23c02cdd6d7b" x="290" y="19" width="135" height="15" style="Column header">
+			<text><![CDATA[Veterinário]]></text>
+		</element>
+		<element kind="staticText" uuid="a0f16fb3-ad8b-4979-bafe-1af77e923cb9" x="425" y="19" width="60" height="15" style="Column header">
+			<text><![CDATA[Situação]]></text>
+		</element>
+		<element kind="staticText" uuid="6f229d57-6364-4341-85cb-726c192be639" x="485" y="19" width="70" height="15" hTextAlign="Right" style="Column header">
+			<text><![CDATA[Valor]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="16" splitType="Stretch">
+			<element kind="line" uuid="e72c515e-4803-46ca-9ab6-4b32037412ae" positionType="FixRelativeToBottom" x="0" y="15" width="555" height="1">
+				<pen lineWidth="0.5" lineColor="#999999"/>
+			</element>
+			<element kind="textField" uuid="d60df488-6b16-4e19-926d-983346ec8d42" x="0" y="0" width="58" height="15" style="Detail">
+				<expression><![CDATA[$F{data}.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"))]]></expression>
+			</element>
+			<element kind="textField" uuid="2fec66ce-79b8-4531-bf18-ff7bd3e119a9" x="58" y="0" width="35" height="15" style="Detail">
+				<expression><![CDATA[$F{hora}.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))]]></expression>
+			</element>
+			<element kind="textField" uuid="af175f99-abef-4846-a9a6-86cb9320345b" x="93" y="0" width="62" height="15" textAdjust="StretchHeight" blankWhenNull="true" style="Detail">
+				<expression><![CDATA[$F{animal.nome}]]></expression>
+			</element>
+			<element kind="textField" uuid="befed175-bc8f-4368-8051-60add0f9072b" x="155" y="0" width="135" height="15" textAdjust="StretchHeight" blankWhenNull="true" style="Detail">
+				<expression><![CDATA[$F{animal.tutor.nome}]]></expression>
+			</element>
+			<element kind="textField" uuid="5dfe488a-21a6-45b9-8b65-a3a399b0f9a9" x="290" y="0" width="135" height="15" textAdjust="StretchHeight" blankWhenNull="true" style="Detail">
+				<expression><![CDATA[$F{veterinario.nome}]]></expression>
+			</element>
+			<element kind="textField" uuid="d715ceef-e344-4aff-81d1-3fbe1b219b2b" x="425" y="0" width="60" height="15" blankWhenNull="true" style="Detail">
+				<expression><![CDATA[$F{situacao}]]></expression>
+			</element>
+			<element kind="textField" uuid="558e3dd4-06f1-41de-8ecc-083dea5c13d7" x="485" y="0" width="70" height="15" pattern="R$ #,##0.00" blankWhenNull="true" hTextAlign="Right" style="Detail">
+				<expression><![CDATA[$F{valor}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch">
+		<element kind="line" uuid="f38998b7-0e9b-4fa1-8e3a-3cc4e5c86b98" positionType="FixRelativeToBottom" x="0" y="3" width="555" height="1">
+			<pen lineWidth="0.5" lineColor="#999999"/>
+		</element>
+	</columnFooter>
+	<pageFooter height="20" splitType="Stretch">
+		<element kind="textField" uuid="a7f1ac38-c31c-46a0-9dce-c3bd33ee6bbd" x="413" y="0" width="100" height="20" fontSize="10.0" bold="false" hTextAlign="Right" style="Column header">
+			<expression><![CDATA["Página "+$V{PAGE_NUMBER}+" de"]]></expression>
+		</element>
+		<element kind="textField" uuid="5208ff31-8909-4b48-8364-c5e0b1e84bc1" x="513" y="0" width="40" height="20" fontSize="10.0" evaluationTime="Report" bold="false" style="Column header">
+			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<element kind="textField" uuid="ac7b2365-c6cb-4eed-bdc0-3a20c37ad2a9" x="0" y="0" width="197" height="20" fontSize="10.0" pattern="dd/MM/yyyy HH:mm" bold="false" style="Column header">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="45" splitType="Stretch">
+		<element kind="textField" uuid="5d5617cc-a65a-469f-abbd-40f9158c1478" x="0" y="5" width="300" height="18" style="Column header">
+			<expression><![CDATA["Total de consultas: " + $V{REPORT_COUNT}]]></expression>
+		</element>
+		<element kind="staticText" uuid="6fcd50b5-46aa-438a-ae6d-81da80830802" x="300" y="5" width="140" height="18" hTextAlign="Right" style="Column header">
+			<text><![CDATA[Soma dos valores:]]></text>
+		</element>
+		<element kind="textField" uuid="002faece-2af8-48f5-9a09-a9c116230658" x="440" y="5" width="115" height="18" pattern="R$ #,##0.00" blankWhenNull="true" hTextAlign="Right" style="Column header">
+			<expression><![CDATA[$V{valor_total}]]></expression>
+		</element>
+	</summary>
+</jasperReport>
